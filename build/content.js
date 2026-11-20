@@ -62,6 +62,7 @@ export function loadPosts() {
         date: data.date ? new Date(data.date) : null,
         tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [],
         cover: data.cover || null,
+        coverIllustration: data.coverIllustration === true,
         draft: Boolean(data.draft),
         readingMinutes: Math.max(1, Math.round(words / 180)),
         html: wrapTables(marked.parse(content)),

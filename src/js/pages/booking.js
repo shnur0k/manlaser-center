@@ -172,16 +172,25 @@ export default function booking(container) {
     busy = true;
     form.classList.add('is-sending');
     const data = collect();
-    const result = await sendBooking(data);
-    busy = false;
-    form.classList.remove('is-sending');
-    showSuccess(data, result);
+    const error = form.querySelector('[data-send-error]');
+    error.hidden = true;
+    try {
+      const result = await sendBooking(data);
+      showSuccess(data, result);
+    } catch (err) {
+      error.textContent = err.message || 'Не удалось отправить заявку. Попробуйте позже или позвоните нам.';
+      error.hidden = false;
+    } finally {
+      busy = false;
+      form.classList.remove('is-sending');
+    }
   });
 
   function showSuccess(data, result) {
     const who = data.name ? `${data.name}, спасибо!` : 'Спасибо!';
+    success.querySelector('.booking-success__title').textContent = result.sent ? 'Заявка отправлена' : 'Заявка не отправлена';
     const how = data.contact && data.contact !== 'call' ? `напишет в ${CONTACT_LABEL[data.contact]}` : 'перезвонит';
-    success.querySelector('[data-success-text]').textContent = `${who} Мастер ${how} по номеру ${data.phone} в рабочее время и уточнит детали.`;
+    success.querySelector('[data-success-text]').textContent = result.sent ? `${who} Мастер ${how} по номеру ${data.phone} в рабочее время и уточнит детали.` : 'Отправка отключена. Позвоните нам или напишите в мессенджер.';
     success.querySelector('[data-success-dev]').hidden = Boolean(result.sent) || Boolean(config.booking?.send);
 
     const showNow = () => {

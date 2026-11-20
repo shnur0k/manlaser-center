@@ -35,7 +35,13 @@ export function initReveals(root) {
       aria: 'auto',
     });
     splits.push(split);
-    gsap.set(byChars ? split.chars : split.words, { yPercent: 115 });
+    // overflow у inline-block меняет базовую линию. Постоянный clip-path
+    // сохраняет высоту строк и оставляет запас для выступающих частей букв.
+    split.masks.forEach((mask) => {
+      mask.style.overflow = 'visible';
+      mask.style.clipPath = 'inset(-0.2em)';
+    });
+    gsap.set(byChars ? split.chars : split.words, { yPercent: 140 });
     gsap.set(el, { visibility: 'visible' });
     el._split = { targets: byChars ? split.chars : split.words, byChars };
   });

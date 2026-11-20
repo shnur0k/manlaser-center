@@ -13,10 +13,9 @@ export default {
     oncePerSession: true,
   },
 
-  // Форма записи. send: false — заявка только проверяется и показывается экран успеха,
-  // никуда не отправляется (отправку в Telegram / Viber / WhatsApp / почту подключим позже).
+  // Для доставки нужен VITE_BOOKING_ENDPOINT; токен бота хранится только на сервере.
   booking: {
-    send: false,
+    send: true,
   },
 
   cursor: true, // кастомный курсор (на сенсорных экранах отключается сам)

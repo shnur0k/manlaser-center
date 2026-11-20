@@ -51,28 +51,36 @@
     "ratio": "4/5"
   },
   "cleaning.obj-car": {
-    "src": null,
+    "src": "/images/illustrations/car-panel-1440.webp",
     "alt": "Лазерная очистка кузовной детали",
     "want": "Кузовная деталь/днище ПОСЛЕ очистки (тот же ракурс, что «до»)",
-    "ratio": "4/3"
+    "ratio": "4/3",
+    "srcset": "/images/illustrations/car-panel-480.webp 480w, /images/illustrations/car-panel-800.webp 800w, /images/illustrations/car-panel-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.obj-parts": {
-    "src": null,
+    "src": "/images/illustrations/suspension-1440.webp",
     "alt": "Лазерная очистка диска",
     "want": "Диск, рычаг подвески или рама ПОСЛЕ очистки (тот же ракурс, что «до»)",
-    "ratio": "4/3"
+    "ratio": "4/3",
+    "srcset": "/images/illustrations/suspension-480.webp 480w, /images/illustrations/suspension-800.webp 800w, /images/illustrations/suspension-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.obj-industrial": {
-    "src": null,
+    "src": "/images/illustrations/industrial-1440.webp",
     "alt": "Лазерная очистка металлоконструкции",
     "want": "Металлоконструкция/оборудование ПОСЛЕ очистки (тот же ракурс, что «до»)",
-    "ratio": "4/3"
+    "ratio": "4/3",
+    "srcset": "/images/illustrations/industrial-480.webp 480w, /images/illustrations/industrial-800.webp 800w, /images/illustrations/industrial-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.obj-prep": {
-    "src": null,
+    "src": "/images/illustrations/prep-1440.webp",
     "alt": "Подготовка металла под покраску",
     "want": "Чистый металл, готовый под покраску или сварку (тот же ракурс, что «до»)",
-    "ratio": "4/3"
+    "ratio": "4/3",
+    "srcset": "/images/illustrations/prep-480.webp 480w, /images/illustrations/prep-800.webp 800w, /images/illustrations/prep-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.process": {
     "src": null,
@@ -119,10 +127,12 @@
     "ratio": "16/10"
   },
   "blog.default": {
-    "src": null,
+    "src": "/images/illustrations/blog-metal-1440.webp",
     "alt": "Блог manlaser",
     "want": "Обложка статьи по умолчанию",
-    "ratio": "16/9"
+    "ratio": "16/9",
+    "srcset": "/images/illustrations/blog-metal-480.webp 480w, /images/illustrations/blog-metal-800.webp 800w, /images/illustrations/blog-metal-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.obj-car-before": {
     "src": null,
@@ -149,16 +159,20 @@
     "ratio": "4/3"
   },
   "cleaning.scene-before": {
-    "src": null,
+    "src": "/images/illustrations/rust-1440.webp",
     "alt": "Металл с ржавчиной до лазерной очистки",
     "want": "Широкий кадр ржавой поверхности ДО очистки (для сцены на странице; пока рисуется иллюстрацией)",
-    "ratio": "16/9"
+    "ratio": "16/9",
+    "srcset": "/images/illustrations/rust-480.webp 480w, /images/illustrations/rust-800.webp 800w, /images/illustrations/rust-1440.webp 1440w",
+    "illustration": true
   },
   "cleaning.scene-after": {
-    "src": null,
+    "src": "/images/illustrations/steel-1440.webp",
     "alt": "Металл после лазерной очистки",
     "want": "Тот же кадр ПОСЛЕ очистки — точно в том же ракурсе (пока рисуется иллюстрацией)",
-    "ratio": "16/9"
+    "ratio": "16/9",
+    "srcset": "/images/illustrations/steel-480.webp 480w, /images/illustrations/steel-800.webp 800w, /images/illustrations/steel-1440.webp 1440w",
+    "illustration": true
   },
   "works.c1-before": {
     "src": null,

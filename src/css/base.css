@@ -176,6 +176,13 @@ table {
   color: transparent;
 }
 
+/* Заголовки целиком белые, включая размеченные в контенте акцентные слова. */
+:is(h1, h2, h3, h4, h5, h6) :is(.accent, .accent-text) {
+  color: var(--white);
+  background: none;
+  -webkit-text-fill-color: var(--white);
+}
+
 /* Плейсхолдеры в контенте: [ЦЕНА], [ОТЗЫВ] и т.п. */
 .ph-text {
   color: var(--orange-hot);

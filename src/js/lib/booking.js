@@ -30,6 +30,15 @@ export async function sendBooking(data) {
     if (import.meta.env.DEV) console.info('[manlaser] Отправка заявок выключена (config.js → booking.send). Текст заявки:\n\n' + message);
     return { sent: false, message };
   }
-  // здесь будет отправка в выбранный канал
-  return { sent: false, message };
+  const endpoint = import.meta.env.VITE_BOOKING_ENDPOINT;
+  if (!endpoint) throw new Error('Отправка ещё не настроена. Позвоните нам или напишите в мессенджер.');
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json();
+  if (!response.ok || result.ok !== true) throw new Error('Не удалось отправить заявку. Попробуйте позже или позвоните нам.');
+  return { sent: true };
 }

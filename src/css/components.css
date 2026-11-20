@@ -1336,3 +1336,14 @@ html.js .media img:not(.is-loaded) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.media__illustration {
+  position: absolute;
+  inset: auto auto 12px 12px;
+  padding: 5px 9px;
+  background: var(--black);
+  color: var(--gray-light);
+  font-size: 12px;
+  line-height: 1.4;
+  z-index: 1;
+}
+

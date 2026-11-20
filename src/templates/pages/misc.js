@@ -72,7 +72,7 @@ export function blogList(ctx) {
         ${c.posts.length ? each(
           c.posts,
           (post) => `<a class="card card--post" href="${esc(post.url)}" data-tags="${esc(post.tags.join('|'))}" data-tilt="soft">
-            <div class="card__media">${post.cover ? `<figure class="media" style="--ratio:16 / 9"><img src="${esc(post.cover)}" alt="" loading="lazy"></figure>` : ctx.media('blog.default', { ratio: '16/9' })}</div>
+            <div class="card__media">${post.cover ? `<figure class="media" style="--ratio:16 / 9"><img src="${esc(post.cover)}" alt="" loading="lazy">${post.coverIllustration ? '<figcaption class="media__illustration">Иллюстрация</figcaption>' : ''}</figure>` : ctx.media('blog.default', { ratio: '16/9' })}</div>
             <div class="card__body">
               <div class="card__top">${post.draft ? '<span class="tag tag--warn">Черновик</span>' : ''}${each(post.tags.slice(0, 2), (tg) => `<span class="tag">${esc(tg)}</span>`)}</div>
               <h2 class="card__title">${esc(post.title)}</h2>

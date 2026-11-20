@@ -43,7 +43,7 @@ export function servicesHub(ctx) {
  */
 export function metalLayer(ctx, key, tex, seed, [w, h]) {
   const m = ctx.c.media[key];
-  if (m?.src) return `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async">`;
+  if (m?.src) return `<img src="${esc(m.src)}"${m.srcset ? ` srcset="${esc(m.srcset)}" sizes="(max-width: 600px) 100vw, 80vw"` : ''} alt="${esc(m.alt)}" loading="lazy" decoding="async">`;
   return `<canvas data-tex="${tex}" data-seed="${seed}" width="${w}" height="${h}" aria-hidden="true"></canvas>`;
 }
 
@@ -66,7 +66,7 @@ function plateScene(ctx, sc) {
         <canvas class="plate__sparks" data-plate-sparks aria-hidden="true"></canvas>
         <span class="plate__tag plate__tag--before">${esc(sc.tagBefore)}</span>
         <span class="plate__tag plate__tag--after">${esc(sc.tagAfter)}</span>
-        ${hasPhoto(ctx, 'cleaning.scene-before', 'cleaning.scene-after') ? '' : `<span class="plate__note">${esc(sc.note)}</span>`}
+        ${hasPhoto(ctx, 'cleaning.scene-before', 'cleaning.scene-after') && !ctx.c.media['cleaning.scene-before']?.illustration ? '' : '<span class="plate__note">Иллюстрация</span>'}
       </div>
       <div class="plate-scene__caps">
         ${each(caps, (cap, i) => `<div class="plate-cap" data-plate-cap data-from="${ranges[i][0]}" data-to="${ranges[i][1]}"><h3 class="plate-cap__title">${t(cap.title)}</h3><p>${t(cap.text)}</p></div>`)}
@@ -82,6 +82,13 @@ function plateScene(ctx, sc) {
 
 /** Карточка «до/после» при наведении: слой «после» открывается за курсором. */
 function baCard(ctx, o, i) {
+  if (ctx.c.media[o.media]?.illustration && !ctx.c.media[o.mediaBefore]?.src) {
+    return `<article class="object">
+      ${ctx.media(o.media, { ratio: '4/3', sizes: '(max-width: 600px) 100vw, 50vw' })}
+      <h3 class="object__title">${t(o.title)}</h3>
+      <p class="object__text">${t(o.text)}</p>
+    </article>`;
+  }
   const photo = hasPhoto(ctx, o.mediaBefore, o.media);
   return `<article class="object">
     <div class="ba" data-ba tabindex="0" role="group" aria-label="${esc(o.title)}: до и после" data-cursor="Проведите">
@@ -411,6 +418,7 @@ export function booking(ctx) {
                 <span class="consent__text">Согласен на обработку персональных данных для связи по заявке. ${t('[ССЫЛКА НА ПОЛИТИКУ КОНФИДЕНЦИАЛЬНОСТИ]')}</span>
               </label>
               <p class="field__error" id="bk-consent-error" aria-live="polite"></p>
+              <p class="field__error" data-send-error role="alert" hidden></p>
               <button class="btn btn--primary booking-form__submit" type="submit" data-magnetic>
                 <span class="btn__label">Отправить заявку</span><span class="btn__icon">${icon('arrow-up-right')}</span>
               </button>
