@@ -7,6 +7,11 @@ import { carMap, carIcon } from '../partials/car-map.js';
 const faqGroup = (c, id) => c.faq.groups.find((g) => g.id === id)?.items || [];
 
 function priceBlock(s) {
+  if (s.quote) return `<div class="price-block" data-reveal>
+    <h3 class="h3">${t(s.quote.title)}</h3>
+    <p class="price-block__note">${t(s.quote.text)}</p>
+    <div class="actions">${button({ label: s.quote.button, href: '/zapis/?service=consult', variant: 'ghost', size: 'sm', iconName: 'arrow-right' })}</div>
+  </div>`;
   return `<div class="price-block" data-reveal>
     <div><span class="price-block__label">Стоимость</span><span class="price-block__value">${t(s.price)}</span></div>
     <p class="price-block__note">${t(s.priceNote)}</p>
@@ -66,7 +71,6 @@ function plateScene(ctx, sc) {
         <canvas class="plate__sparks" data-plate-sparks aria-hidden="true"></canvas>
         <span class="plate__tag plate__tag--before">${esc(sc.tagBefore)}</span>
         <span class="plate__tag plate__tag--after">${esc(sc.tagAfter)}</span>
-        ${hasPhoto(ctx, 'cleaning.scene-before', 'cleaning.scene-after') && !ctx.c.media['cleaning.scene-before']?.illustration ? '' : '<span class="plate__note">Иллюстрация</span>'}
       </div>
       <div class="plate-scene__caps">
         ${each(caps, (cap, i) => `<div class="plate-cap" data-plate-cap data-from="${ranges[i][0]}" data-to="${ranges[i][1]}"><h3 class="plate-cap__title">${t(cap.title)}</h3><p>${t(cap.text)}</p></div>`)}
@@ -89,7 +93,6 @@ function baCard(ctx, o, i) {
       <p class="object__text">${t(o.text)}</p>
     </article>`;
   }
-  const photo = hasPhoto(ctx, o.mediaBefore, o.media);
   return `<article class="object">
     <div class="ba" data-ba tabindex="0" role="group" aria-label="${esc(o.title)}: до и после" data-cursor="Проведите">
       <div class="ba__layer ba__layer--before">${metalLayer(ctx, o.mediaBefore, 'rust', 21 + i * 13, [320, 240])}</div>
@@ -98,7 +101,6 @@ function baCard(ctx, o, i) {
       <span class="ba__tag ba__tag--before">До</span>
       <span class="ba__tag ba__tag--after">После</span>
       <span class="ba__hint"><span class="ba__hint-hover">Наведите</span><span class="ba__hint-touch">Нажмите</span></span>
-      ${photo ? '' : '<span class="ba__ill">Иллюстрация</span>'}
     </div>
     <h3 class="object__title">${t(o.title)}</h3>
     <p class="object__text">${t(o.text)}</p>
@@ -121,9 +123,6 @@ export function serviceCleaning(ctx) {
 
     ${plateScene(ctx, s.scene)}
 
-    ${section(`${sectionHead({ eyebrow: 'Что удаляем', title: 'Лазер снимает всё лишнее', lead: s.short })}
-      <ul class="chips" data-stagger>${each(s.removes, (r) => `<li class="chip">${icon('spark')}${t(r)}</li>`)}</ul>`)}
-
     ${section(`${sectionHead({ eyebrow: 'Почему лазер', title: 'Преимущества метода' })}${features(s.benefits)}`)}
 
     ${section(`${sectionHead({ eyebrow: 'Что чистим', title: 'Для авто и производства', lead: s.objectsLead })}
@@ -131,7 +130,7 @@ export function serviceCleaning(ctx) {
 
 
     ${section(`<div class="split">
-      <div>${sectionHead({ eyebrow: 'Как работаем', title: 'Этапы', align: 'left' })}${priceBlock(s)}</div>
+      <div>${sectionHead({ eyebrow: 'Как работаем', title: s.stepsTitle, align: 'left' })}${priceBlock(s)}</div>
       <div>${steps(s.steps)}</div>
     </div>`)}
 
@@ -165,7 +164,6 @@ function layersScene(ctx, s) {
             <div class="slab__beam" aria-hidden="true"></div>
             <canvas class="slab__sparks" data-slab-sparks aria-hidden="true"></canvas>
           </div>
-          <span class="slab__note">${esc(sc.note)}</span>
         </div>
       </div>
       <div class="layers-scene__meter" aria-hidden="true">
@@ -282,6 +280,7 @@ export function calculator(ctx) {
               'Материал',
               `<div class="choice-grid choice-grid--2">
                 ${each(a.materials, (m, i) => radio('material', m.id, i === 0, `<strong class="choice__brand">${esc(m.label)}</strong><small>${t(materialText(m.id))}</small>`, 'choice--material'))}
+                ${radio('material', 'help', false, '<strong>Нужна помощь с выбором</strong><small>Оставьте заявку на консультацию без предварительного расчёта</small>', 'choice--material')}
               </div>`,
             )}
             ${step(
@@ -335,7 +334,7 @@ export function calculator(ctx) {
           <div class="summary" data-calc-summary>
             ${pr.demo ? '<span class="summary__demo">Демо-цены · заменить в content/prices.json</span>' : ''}
             <span class="summary__label">Предварительно</span>
-            <div class="summary__total"><span data-calc-total>0</span><small>${esc(pr.currency)}</small></div>
+            <div class="summary__total" data-calc-price><span data-calc-total>0</span><small>${esc(pr.currency)}</small></div>
             <p class="summary__range" data-calc-range></p>
             <ul class="summary__lines" data-calc-lines></ul>
             <p class="summary__note">${icon('info')}${esc(pr.note)}</p>
@@ -404,7 +403,7 @@ export function booking(ctx) {
               4,
               'Когда удобно приехать',
               `<div class="field-row">
-                ${field('date', 'Дата', `<input class="input" id="bk-date" name="date" type="date" data-date-input>`, 'Можно не указывать — мастер предложит время')}
+                ${field('date', 'Желаемая дата', `<input class="input" id="bk-date" name="date" type="date" data-date-input>`, 'Можно не указывать. Мастер подтвердит время после обращения.')}
                 <div class="field">
                   <p class="field__label">Время</p>
                   <div class="chip-select">${chip('time', 'morning', '9:00–12:00')}${chip('time', 'day', '12:00–16:00')}${chip('time', 'evening', '16:00–19:00')}</div>

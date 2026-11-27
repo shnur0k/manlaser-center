@@ -273,19 +273,6 @@ html.js .scene:not(.is-static) .scene__step:not(.scene__step--intro) {
 .caption__text .lead {
   font-size: 1rem;
 }
-.caption__ghost {
-  position: absolute;
-  right: clamp(8px, 3vw, 48px);
-  top: calc(var(--header-h) + 20px);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(7rem, 4rem + 14vw, 20rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(241, 96, 1, 0.35);
-  pointer-events: none;
-}
 
 /* Финал: по центру внизу */
 .final {
@@ -457,10 +444,6 @@ html.js .scene:not(.is-static) .scene__step:not(.scene__step--intro) {
 .scene.is-static .final {
   height: auto;
   padding-block: 56px;
-}
-.scene.is-static .caption__ghost {
-  top: 24px;
-  font-size: clamp(5rem, 3rem + 8vw, 10rem);
 }
 .scene.is-static .scene__progress,
 .scene.is-static .scene__canvas {

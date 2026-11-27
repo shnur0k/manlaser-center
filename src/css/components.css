@@ -686,25 +686,6 @@ html.js .media img:not(.is-loaded) {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent 45%);
   pointer-events: none;
 }
-.svc__num {
-  position: absolute;
-  left: clamp(16px, 2vw, 28px);
-  bottom: -0.14em;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(5rem, 3rem + 7vw, 11rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(249, 249, 249, 0.6);
-  transition: -webkit-text-stroke-color 0.5s;
-}
-@media (hover: hover) {
-  .svc:hover .svc__num {
-    -webkit-text-stroke-color: var(--orange-hot);
-  }
-}
 .svc__body {
   display: flex;
   flex-direction: column;
@@ -1336,14 +1317,3 @@ html.js .media img:not(.is-loaded) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.media__illustration {
-  position: absolute;
-  inset: auto auto 12px 12px;
-  padding: 5px 9px;
-  background: var(--black);
-  color: var(--gray-light);
-  font-size: 12px;
-  line-height: 1.4;
-  z-index: 1;
-}
-

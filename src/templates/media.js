@@ -16,7 +16,6 @@ export function media(map, key, { cls = '', eager = false, ratio, sizes, alt } =
       <img src="${esc(m.src)}"${m.srcset ? ` srcset="${esc(m.srcset)}"` : ''} alt="${esc(alt ?? m.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${
         eager ? ' fetchpriority="high"' : ''
       }${sizes ? ` sizes="${esc(sizes)}"` : ''}>
-      ${m.illustration ? '<figcaption class="media__illustration">Иллюстрация</figcaption>' : ''}
     </figure>`;
   }
 

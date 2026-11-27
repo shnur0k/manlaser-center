@@ -772,3 +772,8 @@
     gap: 2px;
   }
 }
+.summary__total[hidden],
+.summary__lines[hidden],
+.calc-bar[hidden] {
+  display: none;
+}

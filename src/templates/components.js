@@ -81,14 +81,15 @@ export function serviceCard(ctx, { title, text, url, mediaKey, mediaHoverKey, in
 
 /** Большая карточка услуги (главная и раздел «Услуги»). */
 export function serviceFeature(ctx, { title, text, url, mediaKey, index, tag, list = [] }) {
-  return `<a class="svc" href="${esc(url)}" data-tilt="soft" data-cursor="Подробнее">
-    <div class="svc__media">${ctx.media(mediaKey, { ratio: '4/5' })}<span class="svc__num" aria-hidden="true">${pad2(index)}</span></div>
+  const more = url.includes('lazernaya-ochistka') ? 'Об очистке' : 'Об антикоре';
+  return `<a class="svc" href="${esc(url)}" data-tilt="soft" data-cursor="${esc(more)}">
+    <div class="svc__media">${ctx.media(mediaKey, { ratio: '4/5' })}</div>
     <div class="svc__body">
       ${tag ? `<span class="svc__tag">${esc(tag)}</span>` : ''}
       <h3 class="svc__title">${t(title)}</h3>
       <p class="svc__text">${t(text)}</p>
       ${list.length ? `<ul class="svc__list">${each(list, (li) => `<li>${t(li)}</li>`)}</ul>` : ''}
-      <span class="svc__more">Подробнее ${icon('arrow-right')}</span>
+      <span class="svc__more">${esc(more)} ${icon('arrow-right')}</span>
     </div>
   </a>`;
 }

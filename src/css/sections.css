@@ -455,6 +455,8 @@
 }
 .object__text {
   color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 @media (max-width: 999px) {
   .objects-grid {

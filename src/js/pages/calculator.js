@@ -43,6 +43,7 @@ export default function calculator(container) {
   function compute() {
     const service = val('service');
     if (service === 'anticor') {
+      if (val('material') === 'help') return { service, total: 0, lines: [], empty: false };
       const a = prices.anticor;
       const car = byId(a.cars, val('car')) || a.cars[0];
       const material = byId(a.materials, val('material')) || a.materials[0];
@@ -103,6 +104,13 @@ export default function calculator(container) {
 
   function render() {
     current = compute();
+    const help = val('service') === 'anticor' && val('material') === 'help';
+    current.help = help;
+    if (bar) bar.hidden = help;
+    root.querySelector('[data-calc-price]').hidden = help;
+    linesEl.hidden = help;
+    submit.querySelector('.btn__label').textContent = help ? 'Получить консультацию' : 'Записаться с этим расчётом';
+    submit.href = `${import.meta.env.BASE_URL}zapis/${help ? '?service=consult' : '?from=calc'}`;
     const total = round(current.total);
 
     // число «докручивается» до нового значения
@@ -113,20 +121,21 @@ export default function calculator(container) {
       overwrite: true,
       onUpdate: () => {
         totalEl.textContent = fmt(shown.value);
-        if (barTotal) barTotal.textContent = current.empty ? '—' : fmt(shown.value);
+        if (barTotal) barTotal.textContent = current.help ? '—' : current.empty ? '—' : fmt(shown.value);
       },
     });
     if (!env.reducedMotion) gsap.fromTo(totalEl, { color: '#ffb27a' }, { color: '#f9f9f9', duration: 0.8, overwrite: 'auto' });
 
     const r = (prices.rangePercent || 0) / 100;
     rangeEl.textContent = current.empty ? 'Выберите параметры' : r ? `от ${fmt(round(total * (1 - r)))} до ${fmt(round(total * (1 + r)))} ${prices.currency}` : '';
+    if (help) rangeEl.textContent = 'Материал и стоимость уточним на консультации. Предварительный расчёт не выполняется.';
 
     linesEl.innerHTML = current.lines.length
       ? current.lines.map((l) => `<li><span>${l.label}</span><b>${fmt(round(l.value))}</b></li>`).join('')
       : '<li class="summary__empty">Пока ничего не выбрано</li>';
 
-    submit.classList.toggle('is-disabled', current.empty);
-    submit.setAttribute('aria-disabled', String(current.empty));
+    submit.classList.toggle('is-disabled', current.empty && !help);
+    submit.setAttribute('aria-disabled', String(current.empty && !help));
   }
 
   // ---------- переключение веток и режимов ----------
@@ -192,6 +201,10 @@ export default function calculator(container) {
 
   // ---------- переход к записи ----------
   const onSubmit = (e) => {
+    if (current?.help) {
+      try { sessionStorage.removeItem(CALC_KEY); } catch {}
+      return;
+    }
     if (current?.empty) {
       e.preventDefault();
       e.stopPropagation(); // не даём Barba перейти на страницу записи

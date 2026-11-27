@@ -53,7 +53,6 @@ export function home(ctx) {
       </div>
 
       ${each(p.scene.slice(0, 2), (st, i) => `<div class="scene__step scene__step--caption" data-scene-step data-from="${ranges[i][0]}" data-to="${ranges[i][1]}">
-          <span class="caption__ghost" aria-hidden="true">${pad2(i + 1)}</span>
           <div class="container caption">
             <div class="caption__title">
               <span class="scene__num">${pad2(i + 1)} / 0${p.scene.length}<i></i>${esc(st.label)}</span>
@@ -96,14 +95,14 @@ export function home(ctx) {
   ${section(
     `<div class="facts-band">
       <div class="facts-band__head">
-        <h2 class="h2" data-split>${rich('Защита, которой *можно доверять*')}</h2>
+        <h2 class="h2" data-split>${rich('Гарантия и опыт')}</h2>
       </div>
       ${counters(s.anticor.facts)}
     </div>`,
   )}
 
   ${section(
-    `${sectionHead({ align: 'center', eyebrow: 'Работы', title: 'Как это выглядит *вживую*', lead: 'Фото из нашего бокса в Пружанах.', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
+    `${sectionHead({ align: 'center', eyebrow: 'Работы', title: 'Наши работы', lead: 'Фото из нашего бокса в Пружанах.', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
     <div class="works-teaser" data-stagger>
       ${ctx.media('anticor.prep', { cls: 'works-teaser__item' })}
       ${ctx.media('service.cleaning', { cls: 'works-teaser__item works-teaser__item--tall', ratio: '4/5' })}
