@@ -113,7 +113,7 @@ label,
 @media (max-width: 767px) {
   :root {
     --head-gap: 32px; /* заголовок раздела → содержимое */
-    --section-pad: 48px; /* отступ секции сверху и снизу: между соседними блоками ~72 px вместо 96 */
+    --section-pad: 36px;
     --section-pad-tight: 32px;
   }
   .feature {
@@ -167,9 +167,13 @@ html.is-lite .cta-band__text {
   .counters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* фото на главной: 2×2, без пустой клетки справа внизу */
+  /* Фото на главной и ссылка на полную галерею. */
   .works-teaser {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .works-teaser__more {
+    grid-column: 1 / -1;
+    min-height: 180px;
   }
   .works-teaser__item--tall {
     grid-row: auto;

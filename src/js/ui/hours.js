@@ -59,6 +59,8 @@ export function initHours(root) {
       s.classList.toggle('is-open', state.isOpen);
       s.classList.toggle('is-closed', !state.isOpen);
       s.querySelector('span').textContent = state.text;
+      const today = b.querySelector('[data-hours-today]');
+      if (today) today.textContent = `Сегодня ${new Intl.DateTimeFormat('ru-RU', { timeZone: cfg.tz, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}`;
       b.querySelectorAll('[data-day]').forEach((li) => li.classList.toggle('is-today', Number(li.dataset.day) === state.day));
     });
     minis.forEach((m) => {

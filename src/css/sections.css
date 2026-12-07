@@ -203,6 +203,16 @@
 .page-hero__media .media {
   border-radius: var(--r-xl);
 }
+.page--cleaning .page-hero__media img {
+  object-position: center 32%;
+}
+.page--anticor .page-hero__media img {
+  object-position: center 40%;
+}
+.page--anticor .page-hero__title {
+  font-size: clamp(1.25rem, 5vw, 5.6rem);
+  hyphens: none;
+}
 @media (max-width: 899px) {
   .page-hero__bottom {
     grid-template-columns: minmax(0, 1fr);
@@ -342,6 +352,55 @@
   aspect-ratio: auto;
   height: 100%;
 }
+.works-teaser__more {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 48px);
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--orange-hot), var(--orange) 65%, var(--red));
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), var(--glow-btn);
+  transition: scale .2s ease, box-shadow .3s ease;
+}
+.works-teaser__more > span { position: relative; z-index: 1; }
+.works-teaser__more::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 240, 220, .55) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform .8s var(--ease-out);
+}
+@media (hover: hover) {
+  .works-teaser__more:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 16px 60px -10px rgba(241, 96, 1, .95), 0 0 0 4px rgba(232, 80, 2, .18);
+  }
+  .works-teaser__more:hover::before { transform: translateX(120%); }
+  .works-teaser__more:hover .works-teaser__arrow { transform: rotate(45deg); }
+}
+.works-teaser__more:active { scale: .97; }
+.works-teaser__arrow {
+  background: rgba(0, 0, 0, .2);
+  transition: transform .4s var(--ease-out);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.8em;
+  height: 1.8em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.works-teaser__arrow svg { width: .9em; height: .9em; }
 @media (max-width: 699px) {
   .works-teaser {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -765,10 +824,9 @@
 
 /* ---------- Лазерная очистка: сцена «до → после» ---------- */
 .plate-scene {
-  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + 8px) 0 24px;
+  padding: calc(var(--header-h) + 8px) 0 var(--section-pad);
 }
 .plate-scene__inner {
   display: flex;
@@ -943,7 +1001,7 @@
 /* спокойный режим / без JS: без закрепления, подписи в ряд */
 .plate-scene.is-static {
   min-height: 0;
-  padding: clamp(48px, 8vw, 96px) 0;
+  padding: var(--section-pad) 0;
 }
 .plate-scene.is-static .plate-scene__caps {
   display: grid;
@@ -1084,10 +1142,9 @@
 
 /* ---------- Антикор: «разрез» слоёв защиты ---------- */
 .layers-scene {
-  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + 8px) 0 24px;
+  padding: calc(var(--header-h) + 8px) 0 var(--section-pad);
 }
 .layers-scene__inner {
   display: flex;
@@ -1306,7 +1363,7 @@
 /* спокойный режим: без закрепления, все слои и подписи сразу */
 .layers-scene.is-static {
   min-height: 0;
-  padding: clamp(48px, 8vw, 96px) 0;
+  padding: var(--section-pad) 0;
 }
 .layers-scene.is-static .layer-cap {
   opacity: 1;

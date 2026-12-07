@@ -1,6 +1,6 @@
 import { esc, t, each, formatDate } from '../lib.js';
 import { icon } from '../icons.js';
-import { ruleLine, button, eyebrow, sectionHead, faq, counters, features, reviewCard, pageHero, section, messengerLinks, phoneLink, equipmentNote } from '../components.js';
+import { ruleLine, button, eyebrow, sectionHead, faq, counters, features, reviewCard, pageHero, section, messengerLinks, phoneLink } from '../components.js';
 import { article, faqPage } from '../schema.js';
 import { hoursBlock, findUsBlock, requisitesBlock } from '../partials/contact-blocks.js';
 import { metalLayer, hasPhoto } from './services.js';
@@ -24,13 +24,11 @@ function workCard(ctx, it) {
         <span class="burn__hint"><span class="burn__hint-hover">Проведите курсором</span><span class="burn__hint-touch">Проведите пальцем</span></span>
       </div>
       <h3 class="work__title">${t(it.title)}</h3>
-      <p class="work__meta"><span class="tag">${esc(svc)}</span><span class="tag">До/после</span></p>
     </article>`;
   }
   return `<article class="work" data-tags="${esc(svc)}|Фото">
     <div class="work__photo">${ctx.media(it.media, { ratio: '4/3' })}</div>
     <h3 class="work__title">${t(it.title)}</h3>
-    <p class="work__meta"><span class="tag">${esc(svc)}</span><span class="tag">Фото</span></p>
   </article>`;
 }
 
@@ -38,15 +36,10 @@ export function works(ctx) {
   const { c } = ctx;
   const p = c.pages.works;
   const items = c.gallery.items;
-  const filters = ['Лазерная очистка', 'Антикор', 'До/после', 'Фото'];
   const reviews = c.reviews.services;
   return `
     ${pageHero(ctx, { eyebrow: p.eyebrow, title: p.heading })}
     ${section(`<h2 class="sr-only">Галерея работ</h2>
-      <div class="tag-filter" role="group" aria-label="Фильтр галереи" data-tag-filter>
-        <button class="tag-filter__btn is-active" type="button" data-tag="*">Все</button>
-        ${each(filters, (f) => `<button class="tag-filter__btn" type="button" data-tag="${esc(f)}">${esc(f)}</button>`)}
-      </div>
       <div class="works-gallery" data-post-grid>${each(items, (it) => workCard(ctx, it))}</div>`, { id: 'galereya', extra: 'section--tight' })}
     ${section(`${sectionHead({ eyebrow: 'Отзывы', title: 'Отзывы *клиентов*', lead: `${c.reviews.stats.prefix}${c.reviews.stats.value}${c.reviews.stats.suffix} ${c.reviews.stats.label}.` })}
       <div class="reviews-grid" data-stagger data-reviews data-visible="6">${each(reviews, reviewCard)}</div>
@@ -104,47 +97,47 @@ export function blogPost(ctx) {
 export function about(ctx) {
   const { c } = ctx;
   const p = c.pages.about;
-  const a = c.services.anticor;
+  const facts = c.services.anticor.facts.map((fact, i) => i === 1 ? { ...fact, label: 'срок антикоррозийной обработки' } : fact);
+  const photos = ['about.service', 'home.team'].filter((key) => c.media[key]?.src);
   return {
     body: `
-    ${pageHero(ctx, { eyebrow: p.eyebrow, title: p.heading, lead: p.lead, mediaKey: 'about.company' })}
+    ${pageHero(ctx, { title: p.heading, variant: 'company', mediaKey: c.media['about.company']?.src ? 'about.company' : undefined })}
+    ${section(`<p class="about-intro" data-reveal>${t(p.intro)}</p>`, { rule: false })}
 
-    ${section(`${sectionHead({ eyebrow: 'О компании', title: 'manlaser — *лазерный сервис*', lead: c.site.about })}
-      ${counters(a.facts)}`)}
+    ${section(`${sectionHead({ title: p.factsTitle })}${counters(facts)}
+      <p class="about-guarantee small muted">${t(p.guaranteeNote)}</p>`)}
 
-    ${section(`${sectionHead({ eyebrow: 'Как работаем', title: 'Принципы, *которых держимся*' })}
-      ${features([
-        { title: 'Честная оценка', text: `${a.highlights[0]}.` },
-        { title: 'Сначала лазер', text: `${a.highlights[1]}.` },
-        { title: 'Бережно к деталям', text: `${a.highlights[2]}.` },
-        { title: 'Не экономим', text: `${a.highlights[3]}.` },
-      ], { cols: 4 })}`)}
+    ${section(`${sectionHead({ title: p.approachTitle })}
+      ${features(p.approach, { cols: 4, numbered: false })}`)}
 
-    ${section(`<div class="about-photos" data-stagger>
-      ${ctx.media('about.service', { cls: 'about-photos__item' })}
-      ${ctx.media('home.team', { cls: 'about-photos__item about-photos__item--wide' })}
-    </div>
-    ${equipmentNote(ctx, 'about-note')}`)}`,
+    ${photos.length ? section(`<div class="about-photos" data-stagger>
+      ${each(photos, (key) => ctx.media(key, { cls: 'about-photos__item' }))}
+    </div>`) : ''}`,
   };
 }
 
-/** Страница «Частые вопросы»: без шапки страницы, сразу заголовок раздела и вопросы. */
+/** Страница вопросов с общей шапкой раздела «О нас». */
 export function faqHub(ctx) {
   const allFaq = ctx.c.faq.groups;
   return {
-    body: section(`${sectionHead({ eyebrow: 'FAQ', title: 'Частые *вопросы*', id: 'faq', level: 1, lead: 'Про запись, лазерную очистку и антикоррозийную обработку.' })}
-      <div class="faq-groups">${each(allFaq, (g) => `<div class="faq-group"><h2 class="h3 faq-group__title">${esc(g.title)}</h2>${faq(g.items, { id: `faq-${g.id}` })}</div>`)}</div>`, { extra: 'section--first' }),
+    body: `${pageHero(ctx, { title: 'Частые вопросы', variant: 'company' })}
+      ${section(`<div class="faq-groups">${each(allFaq, (g) => `<div class="faq-group"><h2 class="h3 faq-group__title">${esc(g.title)}</h2>${faq(g.items, { id: `faq-${g.id}` })}</div>`)}</div>`, { rule: false })}`,
     schema: [faqPage(allFaq.flatMap((g) => g.items))],
+    cta: {
+      ...ctx.c.pages.faq.cta,
+      primary: button({ label: 'Связаться с нами', href: '/kontakty/' }),
+      secondary: '',
+    },
   };
 }
 
 export function contacts(ctx) {
   const { site, c } = ctx;
   const p = c.pages.contacts;
-  const general = c.faq.groups.find((g) => g.id === 'general')?.items || [];
+  const general = c.faq.groups.find((g) => g.id === 'general')?.items.filter((_, i) => i > 1) || [];
   return {
     body: `
-    ${pageHero(ctx, { eyebrow: p.eyebrow, title: p.heading, lead: p.lead, variant: 'compact' })}
+    ${pageHero(ctx, { title: p.heading, variant: 'company' })}
 
     ${section(`<div class="contact-grid" data-stagger>
       <article class="contact-card contact-card--accent">
@@ -156,18 +149,19 @@ export function contacts(ctx) {
       </article>
       <article class="contact-card">
         <h2 class="contact-card__title">${icon('clock')}Режим работы</h2>
-        ${hoursBlock(ctx)}
+        ${hoursBlock(ctx, '', { compact: true })}
       </article>
-    </div>`, { extra: 'section--tight' })}
+    </div>`, { extra: 'section--tight', rule: false })}
 
-    ${section(findUsBlock(ctx), { extra: 'section--tight' })}
+    ${section(`${ctx.media('contacts.entrance', { ratio: '16/10' })}${findUsBlock(ctx, { showStatus: false })}`, { extra: 'section--tight' })}
 
     ${section(`<div class="split">
-      <div>${sectionHead({ eyebrow: 'Реквизиты', title: 'Реквизиты', align: 'left' })}</div>
+      <div>${sectionHead({ title: 'Реквизиты', align: 'left' })}</div>
       <div>${requisitesBlock(ctx)}</div>
     </div>`)}
 
     ${general.length ? section(`${sectionHead({ eyebrow: 'Вопросы', title: 'Запись и *контакты*' })}${faq(general, { id: 'faq-general' })}`) : ''}`,
+    cta: false,
     schema: [faqPage(general)],
   };
 }

@@ -102,12 +102,13 @@ export function home(ctx) {
   )}
 
   ${section(
-    `${sectionHead({ align: 'center', eyebrow: 'Работы', title: 'Наши работы', lead: 'Фото из нашего бокса в Пружанах.', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
+    `${sectionHead({ align: 'center', eyebrow: 'Работы', title: 'Наши работы', lead: 'Фото из нашего бокса в Пружанах.' })}
     <div class="works-teaser" data-stagger>
       ${ctx.media('anticor.prep', { cls: 'works-teaser__item' })}
       ${ctx.media('service.cleaning', { cls: 'works-teaser__item works-teaser__item--tall', ratio: '4/5' })}
       ${ctx.media('anticor.underbody', { cls: 'works-teaser__item' })}
       ${ctx.media('anticor.arches', { cls: 'works-teaser__item' })}
+      <a class="works-teaser__more" href="/raboty/"><span>Все работы</span><span class="works-teaser__arrow" aria-hidden="true">${icon('arrow-up-right')}</span></a>
     </div>`,
   )}
 

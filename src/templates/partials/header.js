@@ -57,7 +57,7 @@ export function header(ctx) {
                       item.items,
                       (it) => `<li><a class="drop__link" href="${esc(it.url)}">
                         ${it.icon ? `<span class="drop__icon">${icon(it.icon)}</span>` : ''}
-                        <span class="drop__text"><strong>${esc(it.label)}</strong>${it.text ? `<small>${esc(it.text)}</small>` : ''}</span>
+                        <span class="drop__text"><strong>${esc(it.label)}</strong></span>
                       </a></li>`,
                     )}
                   </ul></div>

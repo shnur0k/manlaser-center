@@ -43,16 +43,16 @@ export function sectionHead({ eyebrow: eb, title, lead: leadText, align = 'cente
  * Шапка внутренней страницы: огромный заголовок на всю ширину,
  * под ним три колонки (метка · описание · кнопки) и кинокадр 21:9.
  */
-export function pageHero(ctx, { eyebrow: eb, title, lead: leadText, actions = '', mediaKey, variant = '' }) {
+export function pageHero(ctx, { title, lead: leadText, actions = '', mediaKey, variant = '' }) {
   const lead = SHOW_LEADS ? leadText : '';
   return `<section class="${cls('page-hero', variant && `page-hero--${variant}`, !mediaKey && 'page-hero--solo')}" data-glow="tr">
     <div class="page-hero__glow" aria-hidden="true"></div>
     <div class="container">
-      ${eb ? `<div class="page-hero__top"><span class="page-hero__eyebrow">${t(eb)}</span></div>` : ''}
       <div class="page-hero__row">
         <h1 class="h1 page-hero__title" data-split>${rich(title).replace(/\n/g, '<br>')}</h1>
         ${actions && !lead ? `<div class="actions page-hero__actions" data-reveal>${actions}</div>` : ''}
       </div>
+      ${variant === 'company' ? '<div class="page-hero__rule section-rule" aria-hidden="true"></div>' : ''}
       ${lead ? `<div class="page-hero__bottom">
         <span aria-hidden="true"></span>
         ${lead ? `<p class="lead page-hero__lead" data-reveal>${t(lead)}</p>` : '<span></span>'}
@@ -136,12 +136,20 @@ export function steps(items) {
 }
 
 export function faq(items, { id = 'faq' } = {}) {
+  const answer = (item) => {
+    let html = t(item.a);
+    for (const link of item.links || []) {
+      if (!/^\/(?!\/)/.test(link.href)) continue;
+      html = html.replace(t(link.text), `<a href="${esc(link.href)}">${t(link.text)}</a>`);
+    }
+    return html;
+  };
   return `<div class="faq" id="${esc(id)}-list">
     ${each(
       items,
       (it) => `<details class="faq__item" data-accordion>
         <summary class="faq__q"><span>${t(it.q)}</span><span class="faq__icon">${icon('plus')}</span></summary>
-        <div class="faq__a"><div class="faq__a-inner"><p>${t(it.a)}</p></div></div>
+        <div class="faq__a"><div class="faq__a-inner"><p>${answer(it)}</p></div></div>
       </details>`,
     )}
   </div>`;

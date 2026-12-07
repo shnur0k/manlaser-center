@@ -200,7 +200,8 @@ export function serviceAnticor(ctx) {
     body: `
     ${pageHero(ctx, {
       eyebrow: 'Dinitrol · Mercasol · Пружаны',
-      title: s.title,
+      title: s.heroTitle,
+      variant: 'wide',
       lead: s.lead,
       actions: button({ label: 'Рассчитать стоимость', href: '/uslugi/kalkulyator/?service=anticor', variant: 'ghost', iconName: 'arrow-right' }),
       mediaKey: s.media,
@@ -209,12 +210,9 @@ export function serviceAnticor(ctx) {
     ${layersScene(ctx, s)}
 
     ${section(`<div class="split">
-      <div>${sectionHead({ eyebrow: 'Технология', title: 'Как мы обрабатываем авто', align: 'left' })}${priceBlock(s)}</div>
+      <div>${sectionHead({ eyebrow: 'Технология', title: s.stepsTitle, align: 'left' })}${priceBlock(s)}</div>
       <div>${steps(s.steps)}</div>
     </div>`)}
-
-    ${section(`${sectionHead({ eyebrow: 'Материалы', title: 'Dinitrol и Mercasol' })}
-      <div class="materials" data-stagger>${each(s.materials, (m) => `<article class="material" data-tilt="soft"><h3 class="material__name">${esc(m.name)}</h3><p>${t(m.text)}</p></article>`)}</div>`)}
 
     ${section(`${sectionHead({ eyebrow: 'Наши работы', title: 'Фото из бокса', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
       <div class="works-teaser" data-stagger>
@@ -332,7 +330,6 @@ export function calculator(ctx) {
 
         <aside class="calc__summary">
           <div class="summary" data-calc-summary>
-            ${pr.demo ? '<span class="summary__demo">Демо-цены · заменить в content/prices.json</span>' : ''}
             <span class="summary__label">Предварительно</span>
             <div class="summary__total" data-calc-price><span data-calc-total>0</span><small>${esc(pr.currency)}</small></div>
             <p class="summary__range" data-calc-range></p>

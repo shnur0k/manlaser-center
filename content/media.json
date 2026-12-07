@@ -1,17 +1,18 @@
 {
   "_help": "Места под фото. Чтобы добавить фото: положите файл в /public/images/... и впишите путь в src (например \"/images/works/my-photo.webp\"). Пока src = null, на сайте показывается заглушка с описанием из want. Список всех мест: http://localhost:5173/_photos/",
   "nav.cleaning": {
-    "src": "/images/works/laser-cleaning-underbody.webp",
-    "alt": "Лазерная очистка днища автомобиля",
+    "src": "/images/workshop/photo-08-1440.webp",
+    "alt": "Лазерная очистка колёсной арки",
     "want": "Луч лазера снимает ржавчину, видны искры",
-    "ratio": "4/3"
+    "ratio": "3/4",
+    "srcset": "/images/workshop/photo-08-480.webp 480w, /images/workshop/photo-08-800.webp 800w, /images/workshop/photo-08-1440.webp 941w"
   },
   "nav.anticor": {
-    "src": "/images/works/anticor-underbody-after.webp",
-    "srcset": "/images/works/anticor-underbody-after-480.webp 480w, /images/works/anticor-underbody-after-800.webp 800w, /images/works/anticor-underbody-after.webp 1205w",
-    "alt": "Днище автомобиля после антикоррозийной обработки",
+    "src": "/images/workshop/photo-06-1440.webp",
+    "srcset": "/images/workshop/photo-06-480.webp 480w, /images/workshop/photo-06-800.webp 800w, /images/workshop/photo-06-1440.webp 941w",
+    "alt": "Колёсная арка после нанесения антикора",
     "want": "Днище после антикора",
-    "ratio": "4/3"
+    "ratio": "3/4"
   },
   "nav.calc": {
     "src": null,
@@ -32,23 +33,25 @@
     "ratio": "4/5"
   },
   "home.team": {
-    "src": null,
-    "alt": "Сервис manlaser в Пружанах",
+    "src": "/images/workshop/photo-18-1440.webp",
+    "alt": "Автомобиль на подъёмнике в мастерской manlaser",
     "want": "Общий план сервиса/бокса: авто на подъёмнике, аппарат рядом",
-    "ratio": "16/9"
+    "ratio": "4/3",
+    "srcset": "/images/workshop/photo-18-480.webp 480w, /images/workshop/photo-18-800.webp 800w, /images/workshop/photo-18-1440.webp 1440w"
   },
   "service.cleaning": {
-    "src": "/images/works/laser-cleaning-underbody.webp",
-    "alt": "Лазерная очистка металла в Пружанах",
+    "src": "/images/workshop/photo-08-1440.webp",
+    "alt": "Лазерная очистка колёсной арки",
     "want": "Лазерная очистка в процессе",
-    "ratio": "4/5"
+    "ratio": "3/4",
+    "srcset": "/images/workshop/photo-08-480.webp 480w, /images/workshop/photo-08-800.webp 800w, /images/workshop/photo-08-1440.webp 941w"
   },
   "service.anticor": {
-    "src": "/images/works/anticor-underbody-after.webp",
-    "srcset": "/images/works/anticor-underbody-after-480.webp 480w, /images/works/anticor-underbody-after-800.webp 800w, /images/works/anticor-underbody-after.webp 1205w",
-    "alt": "Антикоррозийная обработка днища в Пружанах",
+    "src": "/images/workshop/photo-07-1440.webp",
+    "srcset": "/images/workshop/photo-07-480.webp 480w, /images/workshop/photo-07-800.webp 800w, /images/workshop/photo-07-1440.webp 941w",
+    "alt": "Нанесение защитного состава на колёсную арку",
     "want": "Днище после антикора",
-    "ratio": "4/5"
+    "ratio": "3/4"
   },
   "cleaning.obj-car": {
     "src": "/images/illustrations/car-panel-1440.webp",
@@ -89,30 +92,32 @@
     "ratio": "16/9"
   },
   "anticor.underbody": {
-    "src": "/images/works/anticor-underbody-after.webp",
-    "srcset": "/images/works/anticor-underbody-after-480.webp 480w, /images/works/anticor-underbody-after-800.webp 800w, /images/works/anticor-underbody-after.webp 1205w",
-    "alt": "Днище после обработки",
+    "src": "/images/workshop/photo-03-1440.webp",
+    "srcset": "/images/workshop/photo-03-480.webp 480w, /images/workshop/photo-03-800.webp 800w, /images/workshop/photo-03-1440.webp 941w",
+    "alt": "Защитное покрытие деталей днища",
     "want": "Днище после обработки",
-    "ratio": "4/3"
+    "ratio": "3/4"
   },
   "anticor.arches": {
-    "src": "/images/works/anticor-arch-after.webp",
-    "alt": "Колёсная арка после обработки",
+    "src": "/images/workshop/photo-06-1440.webp",
+    "alt": "Колёсная арка с защитным покрытием",
     "want": "Арка после обработки",
-    "ratio": "4/3"
+    "ratio": "3/4",
+    "srcset": "/images/workshop/photo-06-480.webp 480w, /images/workshop/photo-06-800.webp 800w, /images/workshop/photo-06-1440.webp 941w"
   },
   "anticor.prep": {
-    "src": "/images/works/underbody-preparation.webp",
-    "srcset": "/images/works/underbody-preparation-480.webp 480w, /images/works/underbody-preparation-800.webp 800w, /images/works/underbody-preparation.webp 900w",
-    "alt": "Подготовка днища к антикору",
+    "src": "/images/workshop/photo-10-1440.webp",
+    "srcset": "/images/workshop/photo-10-480.webp 480w, /images/workshop/photo-10-800.webp 800w, /images/workshop/photo-10-1440.webp 941w",
+    "alt": "Автомобиль укрыт плёнкой перед обработкой",
     "want": "Днище в процессе подготовки",
-    "ratio": "4/3"
+    "ratio": "3/4"
   },
   "anticor.materials": {
-    "src": null,
-    "alt": "Материалы Dinitrol и Mercasol",
+    "src": "/images/workshop/photo-09-1440.webp",
+    "alt": "Материалы Dinitrol в мастерской",
     "want": "Банки/баллоны Dinitrol и Mercasol на полке сервиса",
-    "ratio": "16/9"
+    "ratio": "3/4",
+    "srcset": "/images/workshop/photo-09-480.webp 480w, /images/workshop/photo-09-800.webp 800w, /images/workshop/photo-09-1440.webp 1086w"
   },
   "about.company": {
     "src": null,
@@ -121,10 +126,11 @@
     "ratio": "16/10"
   },
   "about.service": {
-    "src": null,
-    "alt": "Сервисный центр manlaser в Пружанах",
+    "src": "/images/workshop/photo-02-1440.webp",
+    "alt": "Фасад и вход в manlaser",
     "want": "Фасад сервиса на ул. Лазо 5/5 — чтобы клиенты узнали здание",
-    "ratio": "16/10"
+    "ratio": "4/3",
+    "srcset": "/images/workshop/photo-02-480.webp 480w, /images/workshop/photo-02-800.webp 800w, /images/workshop/photo-02-1440.webp 1440w"
   },
   "blog.default": {
     "src": "/images/illustrations/blog-metal-1440.webp",
@@ -220,6 +226,126 @@
     "src": null,
     "alt": "Колёсная арка после антикоррозийной обработки",
     "want": "Галерея «Работы»: та же арка ПОСЛЕ антикора",
+    "ratio": "4/3"
+  },
+  "workshop.1": {
+    "src": "/images/workshop/photo-01-1440.webp",
+    "srcset": "/images/workshop/photo-01-480.webp 480w, /images/workshop/photo-01-800.webp 800w, /images/workshop/photo-01-1440.webp 941w",
+    "alt": "Автомобильная подвеска без колеса в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.2": {
+    "src": "/images/workshop/photo-02-1440.webp",
+    "srcset": "/images/workshop/photo-02-480.webp 480w, /images/workshop/photo-02-800.webp 800w, /images/workshop/photo-02-1440.webp 1440w",
+    "alt": "Фасад промышленного центра Manlaser",
+    "ratio": "4/3"
+  },
+  "workshop.3": {
+    "src": "/images/workshop/photo-03-1440.webp",
+    "srcset": "/images/workshop/photo-03-480.webp 480w, /images/workshop/photo-03-800.webp 800w, /images/workshop/photo-03-1440.webp 941w",
+    "alt": "Детали автомобильного днища в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.4": {
+    "src": "/images/workshop/photo-04-1440.webp",
+    "srcset": "/images/workshop/photo-04-480.webp 480w, /images/workshop/photo-04-800.webp 800w, /images/workshop/photo-04-1440.webp 941w",
+    "alt": "Детали колесной арки в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.5": {
+    "src": "/images/workshop/photo-05-1440.webp",
+    "srcset": "/images/workshop/photo-05-480.webp 480w, /images/workshop/photo-05-800.webp 800w, /images/workshop/photo-05-1440.webp 941w",
+    "alt": "Фактурная рама в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.6": {
+    "src": "/images/workshop/photo-06-1440.webp",
+    "srcset": "/images/workshop/photo-06-480.webp 480w, /images/workshop/photo-06-800.webp 800w, /images/workshop/photo-06-1440.webp 941w",
+    "alt": "Глянцевая антикоррозийная обработка колёсной арки",
+    "ratio": "3/4"
+  },
+  "workshop.7": {
+    "src": "/images/workshop/photo-07-1440.webp",
+    "srcset": "/images/workshop/photo-07-480.webp 480w, /images/workshop/photo-07-800.webp 800w, /images/workshop/photo-07-1440.webp 941w",
+    "alt": "Защитное покрытие колесной арки",
+    "ratio": "3/4"
+  },
+  "workshop.8": {
+    "src": "/images/workshop/photo-08-1440.webp",
+    "srcset": "/images/workshop/photo-08-480.webp 480w, /images/workshop/photo-08-800.webp 800w, /images/workshop/photo-08-1440.webp 941w",
+    "alt": "Лазерная очистка колесной арки",
+    "ratio": "3/4"
+  },
+  "workshop.9": {
+    "src": "/images/workshop/photo-09-1440.webp",
+    "srcset": "/images/workshop/photo-09-480.webp 480w, /images/workshop/photo-09-800.webp 800w, /images/workshop/photo-09-1440.webp 1086w",
+    "alt": "Грязная мастерская с банками DINITROL",
+    "ratio": "3/4"
+  },
+  "workshop.10": {
+    "src": "/images/workshop/photo-10-1440.webp",
+    "srcset": "/images/workshop/photo-10-480.webp 480w, /images/workshop/photo-10-800.webp 800w, /images/workshop/photo-10-1440.webp 941w",
+    "alt": "Автомобиль под защитной плёнкой в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.11": {
+    "src": "/images/workshop/photo-11-1440.webp",
+    "srcset": "/images/workshop/photo-11-480.webp 480w, /images/workshop/photo-11-800.webp 800w, /images/workshop/photo-11-1440.webp 941w",
+    "alt": "Детали подвески и тормозного узла",
+    "ratio": "3/4"
+  },
+  "workshop.12": {
+    "src": "/images/workshop/photo-12-1440.webp",
+    "srcset": "/images/workshop/photo-12-480.webp 480w, /images/workshop/photo-12-800.webp 800w, /images/workshop/photo-12-1440.webp 1440w",
+    "alt": "Ремонт автомобиля на гидравлическом подъёмнике",
+    "ratio": "4/3"
+  },
+  "workshop.13": {
+    "src": "/images/workshop/photo-13-1440.webp",
+    "srcset": "/images/workshop/photo-13-480.webp 480w, /images/workshop/photo-13-800.webp 800w, /images/workshop/photo-13-1440.webp 1086w",
+    "alt": "Серый кроссовер на подъёмнике в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.14": {
+    "src": "/images/workshop/photo-14-1440.webp",
+    "srcset": "/images/workshop/photo-14-480.webp 480w, /images/workshop/photo-14-800.webp 800w, /images/workshop/photo-14-1440.webp 1086w",
+    "alt": "Автосервис_ осмотр днища автомобиля",
+    "ratio": "3/4"
+  },
+  "workshop.15": {
+    "src": "/images/workshop/photo-15-1440.webp",
+    "srcset": "/images/workshop/photo-15-480.webp 480w, /images/workshop/photo-15-800.webp 800w, /images/workshop/photo-15-1440.webp 1440w",
+    "alt": "Автомобиль на подъёмнике_ тормозной узел и маскировка",
+    "ratio": "4/3"
+  },
+  "workshop.16": {
+    "src": "/images/workshop/photo-16-1440.webp",
+    "srcset": "/images/workshop/photo-16-480.webp 480w, /images/workshop/photo-16-800.webp 800w, /images/workshop/photo-16-1440.webp 1086w",
+    "alt": "Автомобиль на подъёмнике в мастерской",
+    "ratio": "3/4"
+  },
+  "workshop.17": {
+    "src": "/images/workshop/photo-17-1440.webp",
+    "srcset": "/images/workshop/photo-17-480.webp 480w, /images/workshop/photo-17-800.webp 800w, /images/workshop/photo-17-1440.webp 1440w",
+    "alt": "2 Автомобиль на подъёмнике в мастерской",
+    "ratio": "4/3"
+  },
+  "workshop.18": {
+    "src": "/images/workshop/photo-18-1440.webp",
+    "srcset": "/images/workshop/photo-18-480.webp 480w, /images/workshop/photo-18-800.webp 800w, /images/workshop/photo-18-1440.webp 1440w",
+    "alt": "Автомобиль в мастерской на подъёмнике",
+    "ratio": "4/3"
+  },
+  "workshop.19": {
+    "src": "/images/workshop/photo-19-1440.webp",
+    "srcset": "/images/workshop/photo-19-480.webp 480w, /images/workshop/photo-19-800.webp 800w, /images/workshop/photo-19-1440.webp 1440w",
+    "alt": "Промышленный вход с лазерной вывеской",
+    "ratio": "4/3"
+  },
+  "contacts.entrance": {
+    "src": "/images/workshop/photo-19-1440.webp",
+    "srcset": "/images/workshop/photo-19-480.webp 480w, /images/workshop/photo-19-800.webp 800w, /images/workshop/photo-19-1440.webp 1440w",
+    "alt": "Вход в manlaser рядом с воротами",
     "ratio": "4/3"
   }
 }

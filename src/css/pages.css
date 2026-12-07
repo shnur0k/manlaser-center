@@ -574,3 +574,39 @@
   -webkit-text-stroke: 1px rgba(249, 249, 249, 0.18);
   position: relative;
 }
+
+/* Компактные сведения на странице контактов. */
+.hours__schedule {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.hours__today {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.about-intro {
+  max-width: 68ch;
+  margin-inline: auto;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--muted);
+}
+.about-guarantee {
+  margin-top: 24px;
+}
+
+/* Единая шапка страниц меню «О нас». */
+.page-hero--company .page-hero__title {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 0.9rem + 4.5vw, 5.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.page-hero--company .page-hero__rule {
+  margin-top: var(--head-gap);
+  margin-bottom: 0;
+}
