@@ -116,10 +116,15 @@ export function serviceCleaning(ctx) {
     ${pageHero(ctx, {
       eyebrow: 'Услуга №1 · Пружаны',
       title: s.title,
-      lead: s.lead,
+      summary: 'Очищаем кузовные детали, диски, рамы и металлоконструкции. Срок и точную цену уточним после осмотра.',
       actions: button({ label: 'Рассчитать стоимость', href: '/uslugi/kalkulyator/?service=cleaning', variant: 'ghost', iconName: 'arrow-right' }),
       mediaKey: s.media,
     })}
+
+    ${section(`<div class="split">
+      <div>${sectionHead({ eyebrow: 'Как работаем', title: s.stepsTitle, align: 'left' })}${priceBlock(s)}</div>
+      <div>${steps(s.steps)}</div>
+    </div>`)}
 
     ${plateScene(ctx, s.scene)}
 
@@ -127,12 +132,6 @@ export function serviceCleaning(ctx) {
 
     ${section(`${sectionHead({ eyebrow: 'Что чистим', title: 'Для авто и производства', lead: s.objectsLead })}
       <div class="objects-grid" data-stagger>${each(s.objects, (o, i) => baCard(ctx, o, i))}</div>`)}
-
-
-    ${section(`<div class="split">
-      <div>${sectionHead({ eyebrow: 'Как работаем', title: s.stepsTitle, align: 'left' })}${priceBlock(s)}</div>
-      <div>${steps(s.steps)}</div>
-    </div>`)}
 
     ${section(`${sectionHead({ eyebrow: 'FAQ', title: 'Частые вопросы', id: 'faq' })}${faq(items, { id: 'faq-cleaning' })}`)}`,
     cta: { title: 'Привезите деталь — покажем результат' },
@@ -202,17 +201,17 @@ export function serviceAnticor(ctx) {
       eyebrow: 'Dinitrol · Mercasol · Пружаны',
       title: s.heroTitle,
       variant: 'wide',
-      lead: s.lead,
+      summary: 'Обрабатываем днище, арки, пороги и скрытые полости. Работа занимает от двух дней. Предварительную оценку дадим за 10 минут.',
       actions: button({ label: 'Рассчитать стоимость', href: '/uslugi/kalkulyator/?service=anticor', variant: 'ghost', iconName: 'arrow-right' }),
       mediaKey: s.media,
     })}
-
-    ${layersScene(ctx, s)}
 
     ${section(`<div class="split">
       <div>${sectionHead({ eyebrow: 'Технология', title: s.stepsTitle, align: 'left' })}${priceBlock(s)}</div>
       <div>${steps(s.steps)}</div>
     </div>`)}
+
+    ${layersScene(ctx, s)}
 
     ${section(`${sectionHead({ eyebrow: 'Наши работы', title: 'Фото из бокса', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
       <div class="works-teaser" data-stagger>

@@ -40,7 +40,11 @@ export function works(ctx) {
   return `
     ${pageHero(ctx, { eyebrow: p.eyebrow, title: p.heading })}
     ${section(`<h2 class="sr-only">Галерея работ</h2>
-      <div class="works-gallery" data-post-grid>${each(items, (it) => workCard(ctx, it))}</div>`, { id: 'galereya', extra: 'section--tight' })}
+      <div class="works-gallery" id="works-photos" data-gallery data-visible="6">${each(items, (it) => workCard(ctx, it))}</div>
+      <div class="reviews-more" data-gallery-more hidden>
+        <p class="muted small" data-gallery-count aria-live="polite"></p>
+        ${button({ label: 'Показать ещё', href: '', variant: 'ghost', iconName: 'chevron-down', attr: { 'data-gallery-button': true, 'aria-controls': 'works-photos' } })}
+      </div>`, { id: 'galereya', extra: 'section--tight' })}
     ${section(`${sectionHead({ eyebrow: 'Отзывы', title: 'Отзывы *клиентов*', lead: `${c.reviews.stats.prefix}${c.reviews.stats.value}${c.reviews.stats.suffix} ${c.reviews.stats.label}.` })}
       <div class="reviews-grid" data-stagger data-reviews data-visible="6">${each(reviews, reviewCard)}</div>
       <div class="reviews-more" data-reviews-more hidden>
@@ -153,7 +157,7 @@ export function contacts(ctx) {
       </article>
     </div>`, { extra: 'section--tight', rule: false })}
 
-    ${section(`${ctx.media('contacts.entrance', { ratio: '16/10' })}${findUsBlock(ctx, { showStatus: false })}`, { extra: 'section--tight' })}
+    ${section(`<div class="contacts-location">${findUsBlock(ctx, { showStatus: false })}${ctx.media('contacts.entrance', { ratio: '16/10' })}</div>`, { extra: 'section--tight' })}
 
     ${section(`<div class="split">
       <div>${sectionHead({ title: 'Реквизиты', align: 'left' })}</div>

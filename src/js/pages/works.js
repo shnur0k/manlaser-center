@@ -240,12 +240,12 @@ function initAuto(el) {
   };
 }
 
-/** Отзывы: сначала первые несколько, остальные — по кнопке «Показать ещё». */
-function initReviews(container) {
-  const grid = container.querySelector('[data-reviews]');
-  const wrap = container.querySelector('[data-reviews-more]');
-  const btn = container.querySelector('[data-reviews-button]');
-  const count = container.querySelector('[data-reviews-count]');
+/** Галерея и отзывы: сначала первые несколько, остальные — по кнопке «Показать ещё». */
+function initBatchList(container, name) {
+  const grid = container.querySelector(`[data-${name}]`);
+  const wrap = container.querySelector(`[data-${name}-more]`);
+  const btn = container.querySelector(`[data-${name}-button]`);
+  const count = container.querySelector(`[data-${name}-count]`);
   if (!grid || !wrap || !btn) return null;
   const cards = [...grid.children];
   const step = Number(grid.dataset.visible) || 6;
@@ -264,6 +264,10 @@ function initReviews(container) {
     const prev = shown;
     shown = Math.min(cards.length, shown + step);
     apply();
+    const first = cards[prev];
+    first.tabIndex = -1;
+    first.focus({ preventScroll: true });
+    if (env.reducedMotion) return;
     gsap.fromTo(cards.slice(prev, shown), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, clearProps: 'transform' });
   };
   btn.addEventListener('click', onClick);
@@ -278,6 +282,6 @@ export default function works(container) {
   // на телефоне (нет наведения) «до/после» сменяются сами, на компьютере — «выжигание» курсором
   const auto = window.matchMedia('(hover: none)').matches && !env.reducedMotion;
   container.querySelectorAll('[data-burn]').forEach((el) => cleanups.push(auto ? initAuto(el) : initBurn(el)));
-  cleanups.push(initReviews(container));
+  cleanups.push(initBatchList(container, 'gallery'), initBatchList(container, 'reviews'));
   return () => cleanups.forEach((fn) => fn?.());
 }

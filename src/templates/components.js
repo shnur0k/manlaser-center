@@ -43,7 +43,7 @@ export function sectionHead({ eyebrow: eb, title, lead: leadText, align = 'cente
  * Шапка внутренней страницы: огромный заголовок на всю ширину,
  * под ним три колонки (метка · описание · кнопки) и кинокадр 21:9.
  */
-export function pageHero(ctx, { title, lead: leadText, actions = '', mediaKey, variant = '' }) {
+export function pageHero(ctx, { title, lead: leadText, actions = '', mediaKey, variant = '', summary }) {
   const lead = SHOW_LEADS ? leadText : '';
   return `<section class="${cls('page-hero', variant && `page-hero--${variant}`, !mediaKey && 'page-hero--solo')}" data-glow="tr">
     <div class="page-hero__glow" aria-hidden="true"></div>
@@ -58,6 +58,7 @@ export function pageHero(ctx, { title, lead: leadText, actions = '', mediaKey, v
         ${lead ? `<p class="lead page-hero__lead" data-reveal>${t(lead)}</p>` : '<span></span>'}
         ${actions ? `<div class="actions page-hero__actions" data-reveal>${actions}</div>` : ''}
       </div>` : ''}
+      ${summary ? `<p class="lead page-hero__summary">${t(summary)}</p>` : ''}
       ${mediaKey ? `<div class="page-hero__media" data-reveal="scale" data-parallax>${ctx.media(mediaKey, { eager: true, ratio: '21/9' })}</div>` : ''}
     </div>
   </section>`;

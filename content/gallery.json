@@ -9,9 +9,9 @@
     },
     {
       "type": "photo",
-      "service": "anticor",
-      "title": "Защитное покрытие колёсной арки",
-      "media": "workshop.6"
+      "service": "cleaning",
+      "title": "Лазерная очистка колёсной арки",
+      "media": "workshop.8"
     },
     {
       "type": "photo",
@@ -28,6 +28,30 @@
     {
       "type": "photo",
       "service": "anticor",
+      "title": "Осмотр днища",
+      "media": "workshop.14"
+    },
+    {
+      "type": "photo",
+      "service": "anticor",
+      "title": "Автомобиль на подъёмнике",
+      "media": "workshop.12"
+    },
+    {
+      "type": "photo",
+      "service": "anticor",
+      "title": "Защитное покрытие колёсной арки",
+      "media": "workshop.6"
+    },
+    {
+      "type": "photo",
+      "service": "anticor",
+      "title": "Обработка порога",
+      "media": "workshop.5"
+    },
+    {
+      "type": "photo",
+      "service": "anticor",
       "title": "Колёсная арка перед обработкой",
       "media": "workshop.1"
     },
@@ -36,12 +60,6 @@
       "service": "anticor",
       "title": "Подготовка колёсной арки",
       "media": "workshop.11"
-    },
-    {
-      "type": "photo",
-      "service": "anticor",
-      "title": "Осмотр днища",
-      "media": "workshop.14"
     },
     {
       "type": "photo",
@@ -64,12 +82,6 @@
     {
       "type": "photo",
       "service": "anticor",
-      "title": "Автомобиль на подъёмнике",
-      "media": "workshop.12"
-    },
-    {
-      "type": "photo",
-      "service": "anticor",
       "title": "Подготовка автомобиля к антикору",
       "media": "workshop.13"
     },
@@ -78,18 +90,6 @@
       "service": "anticor",
       "title": "Арка после нанесения состава",
       "media": "workshop.4"
-    },
-    {
-      "type": "photo",
-      "service": "anticor",
-      "title": "Обработка порога",
-      "media": "workshop.5"
-    },
-    {
-      "type": "photo",
-      "service": "cleaning",
-      "title": "Лазерная очистка колёсной арки",
-      "media": "workshop.8"
     }
   ]
 }

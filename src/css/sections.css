@@ -1702,3 +1702,37 @@
 .reviews-more[hidden] {
   display: none;
 }
+
+.page-hero__summary {
+  max-width: 62ch;
+  margin: clamp(20px, 3vw, 36px) auto 0;
+  text-align: center;
+}
+
+.page-hero__summary + .page-hero__media {
+  margin-top: var(--head-gap);
+}
+
+.works-gallery > [hidden] {
+  display: none;
+}
+
+.contacts-location {
+  display: grid;
+  gap: var(--head-gap);
+}
+
+@media (min-width: 900px) {
+  .contacts-location {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+  }
+
+  .contacts-location .find-us {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .contacts-location .find-us__links {
+    grid-column: 2;
+  }
+}
