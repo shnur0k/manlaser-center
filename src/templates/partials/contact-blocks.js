@@ -39,6 +39,7 @@ export function findUsBlock(ctx, { showStatus = true } = {}) {
 export function requisitesBlock(ctx) {
   const rows = ctx.site.requisitesList || [];
   return `<div class="table-wrap requisites"><table class="spec-table">
+    <caption class="small muted">Демонстрационные данные. Для оплаты не использовать.</caption>
     <tbody>${each(rows, ([k, v]) => `<tr><th scope="row">${t(k)}</th><td>${t(v)}</td></tr>`)}</tbody>
   </table></div>`;
 }

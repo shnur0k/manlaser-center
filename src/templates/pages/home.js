@@ -1,6 +1,6 @@
 import { esc, t, rich, each, pad2 } from '../lib.js';
 import { icon } from '../icons.js';
-import { button, eyebrow, sectionHead, serviceFeature, counters, reviewCard, section, marquee } from '../components.js';
+import { button, eyebrow, sectionHead, serviceFeature, counters, reviewCard, section, marquee, worksTeaserLink } from '../components.js';
 import { service } from '../schema.js';
 
 export function home(ctx) {
@@ -108,7 +108,7 @@ export function home(ctx) {
       ${ctx.media('service.cleaning', { cls: 'works-teaser__item works-teaser__item--tall', ratio: '4/5' })}
       ${ctx.media('anticor.underbody', { cls: 'works-teaser__item' })}
       ${ctx.media('anticor.arches', { cls: 'works-teaser__item' })}
-      <a class="works-teaser__more" href="/raboty/"><span>Все работы</span><span class="works-teaser__arrow" aria-hidden="true">${icon('arrow-up-right')}</span></a>
+      ${worksTeaserLink()}
     </div>`,
   )}
 

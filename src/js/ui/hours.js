@@ -1,5 +1,5 @@
 /**
- * «Сейчас открыто · до 19:00» / «Сейчас закрыто · откроемся в 9:00».
+ * «Сейчас открыто · до 18:00» / «Сейчас закрыто · откроемся в 08:00».
  * Время считается по часовому поясу сервиса (Europe/Minsk), а не по часам посетителя.
  * Данные — из атрибутов [data-hours] (content/site.json → hours).
  */
@@ -45,7 +45,7 @@ export function initHours(root) {
   // для мини-статуса без блока часов берём данные с первого блока на странице или из разметки карты
   const cfg = src
     ? { open: src.dataset.open, close: src.dataset.close, days: src.dataset.days.split(',').map(Number), tz: src.dataset.tz }
-    : { open: '09:00', close: '19:00', days: [1, 2, 3, 4, 5, 6, 7], tz: 'Europe/Minsk' };
+    : { open: '08:00', close: '18:00', days: [1, 2, 3, 4, 5, 6, 7], tz: 'Europe/Minsk' };
 
   const update = () => {
     let state;

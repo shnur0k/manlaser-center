@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '
 
 const SERVICE_LABEL = { anticor: 'Антикоррозийная обработка', cleaning: 'Лазерная очистка металла', consult: 'Консультация' };
 const CONTACT_LABEL = { call: 'звонок', telegram: 'Telegram', viber: 'Viber', whatsapp: 'WhatsApp' };
-const TIME_LABEL = { morning: '9:00–12:00', day: '12:00–16:00', evening: '16:00–19:00' };
+const TIME_LABEL = { morning: '08:00–12:00', day: '12:00–16:00', evening: '16:00–18:00' };
 const OBJECT = {
   anticor: { label: 'Марка, модель и год автомобиля', placeholder: 'Например, Volkswagen Passat B6, 2008' },
   cleaning: { label: 'Что нужно очистить', placeholder: 'Например, 4 диска R16 или рама от прицепа' },

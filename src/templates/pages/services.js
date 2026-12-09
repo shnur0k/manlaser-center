@@ -1,6 +1,6 @@
 import { esc, t, rich, each, pad2 } from '../lib.js';
 import { icon } from '../icons.js';
-import { ruleLine, button, sectionHead, serviceFeature, features, steps, faq, counters, reviewCard, pageHero, section, messengerLinks } from '../components.js';
+import { ruleLine, button, sectionHead, serviceFeature, features, steps, faq, counters, reviewCard, pageHero, section, messengerLinks, worksTeaserLink } from '../components.js';
 import { service, faqPage } from '../schema.js';
 import { carMap, carIcon } from '../partials/car-map.js';
 
@@ -213,12 +213,13 @@ export function serviceAnticor(ctx) {
 
     ${layersScene(ctx, s)}
 
-    ${section(`${sectionHead({ eyebrow: 'Наши работы', title: 'Фото из бокса', action: button({ label: 'Все работы', href: '/raboty/', variant: 'ghost', size: 'sm' }) })}
+    ${section(`${sectionHead({ eyebrow: 'Наши работы', title: 'Фото из бокса' })}
       <div class="works-teaser" data-stagger>
         ${ctx.media('anticor.prep', { cls: 'works-teaser__item' })}
         ${ctx.media('anticor.underbody', { cls: 'works-teaser__item works-teaser__item--tall', ratio: '4/5' })}
         ${ctx.media('anticor.arches', { cls: 'works-teaser__item' })}
         ${ctx.media('anticor.materials', { cls: 'works-teaser__item' })}
+        ${worksTeaserLink()}
       </div>`)}
 
     ${section(`${sectionHead({ eyebrow: 'Отзывы', title: 'Отзывы об антикоре', lead: `${c.reviews.stats.prefix}${c.reviews.stats.value}${c.reviews.stats.suffix} ${c.reviews.stats.label}.`, action: button({ label: 'Все отзывы', href: '/raboty/#otzyvy', variant: 'ghost', size: 'sm' }) })}<div class="reviews-grid" data-stagger>${each(c.reviews.services.filter((r) => r.service === 'anticor').slice(0, 3), reviewCard)}</div>`)}
@@ -402,7 +403,7 @@ export function booking(ctx) {
                 ${field('date', 'Желаемая дата', `<input class="input" id="bk-date" name="date" type="date" data-date-input>`, 'Можно не указывать. Мастер подтвердит время после обращения.')}
                 <div class="field">
                   <p class="field__label">Время</p>
-                  <div class="chip-select">${chip('time', 'morning', '9:00–12:00')}${chip('time', 'day', '12:00–16:00')}${chip('time', 'evening', '16:00–19:00')}</div>
+                  <div class="chip-select">${chip('time', 'morning', '08:00–12:00')}${chip('time', 'day', '12:00–16:00')}${chip('time', 'evening', '16:00–18:00')}</div>
                 </div>
               </div>`,
             )}
@@ -410,8 +411,9 @@ export function booking(ctx) {
               <label class="consent" data-field="consent">
                 <input type="checkbox" name="consent" required aria-describedby="bk-consent-error">
                 <span class="consent__box">${icon('check')}</span>
-                <span class="consent__text">Согласен на обработку персональных данных для связи по заявке. ${t('[ССЫЛКА НА ПОЛИТИКУ КОНФИДЕНЦИАЛЬНОСТИ]')}</span>
+                <span class="consent__text">Согласен на обработку персональных данных для связи по заявке.</span>
               </label>
+              <p class="small"><a class="link-arrow" href="/privacy/">Политика конфиденциальности</a></p>
               <p class="field__error" id="bk-consent-error" aria-live="polite"></p>
               <p class="field__error" data-send-error role="alert" hidden></p>
               <button class="btn btn--primary booking-form__submit" type="submit" data-magnetic>

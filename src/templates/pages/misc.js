@@ -135,6 +135,21 @@ export function faqHub(ctx) {
   };
 }
 
+export function privacy(ctx) {
+  const p = ctx.c.pages.privacy;
+  const email = esc(ctx.site.email);
+  return {
+    body: `${pageHero(ctx, { title: p.heading, variant: 'wide' })}
+      <article class="section article">
+        <div class="container container--narrow prose">
+          ${each(p.sections, ({ title, text }) => `<h2>${t(title)}</h2><p>${t(text)}</p>`)}
+          <p><a href="mailto:${email}">${email}</a></p>
+        </div>
+      </article>`,
+    cta: false,
+  };
+}
+
 export function contacts(ctx) {
   const { site, c } = ctx;
   const p = c.pages.contacts;

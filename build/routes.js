@@ -28,6 +28,7 @@ export function buildRoutes(c, { dev = false } = {}) {
 
   // ЗАПИСЬ, РАБОТЫ
   add({ url: '/zapis/', page: 'booking', namespace: 'booking', seo: c.pages.booking, crumbs: [{ name: 'Запись на обработку', url: '/zapis/' }] });
+  add({ url: '/privacy/', page: 'privacy', namespace: 'privacy', seo: c.pages.privacy });
   add({ url: '/raboty/', page: 'works', namespace: 'works', seo: c.pages.works, crumbs: [{ name: 'Работы и отзывы', url: '/raboty/' }] });
 
   // БЛОГ

@@ -5,6 +5,13 @@ import { telHref, messengerHref, MESSENGERS } from '../js/lib/contacts.js';
 
 export const eyebrow = (text, extra = '') => `<span class="eyebrow ${extra}"><i aria-hidden="true"></i>${t(text)}</span>`;
 
+export function worksTeaserLink() {
+  return `<a class="works-teaser__more" href="/raboty/">
+    <span>Все работы</span>
+    <span class="works-teaser__arrow" aria-hidden="true">${icon('arrow-up-right')}</span>
+  </a>`;
+}
+
 export function button({ label, href = '#', variant = 'primary', size = '', iconName = 'arrow-up-right', magnetic = true, extra = '', attr = {} }) {
   const tag = href ? 'a' : 'button';
   const a = attrs({ href: href || false, type: href ? false : 'button', 'data-magnetic': magnetic || false, ...attr });
